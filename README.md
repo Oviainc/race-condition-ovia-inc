@@ -2,7 +2,7 @@
 
 <img src="docs/images/banner.png" alt="Ovia Inc — banner image from the upstream project assets, showing the Race Condition multi-agent marathon simulation" width="100%"/>
 
-We maintain this fork of [GoogleCloudPlatform/race-condition](https://github.com/GoogleCloudPlatform/race-condition), the open-source multi-agent simulation from the Developer Keynote at Google Cloud Next '26. Upstream credit: the GoogleCloudPlatform team and contributors. Licence: the LICENSE file in this repository carries the Apache License, Version 2.0 text (see the licence note under Flags in our records — the GitHub API records the licence as NOASSERTION for both the fork and upstream); the file stands preserved as received.
+We maintain this fork of [GoogleCloudPlatform/race-condition](https://github.com/GoogleCloudPlatform/race-condition), the open-source multi-agent simulation from the Developer Keynote at Google Cloud Next '26. Upstream credit: the GoogleCloudPlatform team and contributors. Licence: the LICENSE file in this repository carries the Apache License, Version 2.0 text (see the licence note under Flags in our records, the GitHub API records the licence as NOASSERTION for both the fork and upstream); the file stands preserved as received.
 
 **Our main site:** https://oviainc.github.io/ai-services/
 
@@ -10,24 +10,24 @@ We maintain this fork of [GoogleCloudPlatform/race-condition](https://github.com
 
 ## What this is
 
-Race Condition is a deployable reference architecture for autonomous AI agents, built with Gemini and the Agent Development Kit (ADK). In the simulation, AI agents plan a marathon route through Las Vegas, simulate the environment around the race — weather, traffic, and crowds — and then run the race autonomously. The components talk to each other over the A2A protocol, and a Go gateway (the Hub) routes WebSocket traffic between the agents and an Angular and Three.js frontend.
+Race Condition is a deployable reference architecture for autonomous AI agents, built with Gemini and the Agent Development Kit (ADK). In the simulation, AI agents plan a marathon route through Las Vegas, simulate the environment around the race, weather, traffic, and crowds, and then run the race autonomously. The components talk to each other over the A2A protocol, and a Go gateway (the Hub) routes WebSocket traffic between the agents and an Angular and Three.js frontend.
 
-The upstream README highlights the patterns the project is built to teach. A planner ladder ships as three separate agents — `planner`, `planner_with_eval`, and `planner_with_memory` — so the value of eval gating and of persistent memory can be studied layer by layer instead of as feature flags. A deterministic runner variant, `runner_autopilot`, makes the same shape of decisions as a live model-powered runner with zero API calls, which makes it a clean baseline for load and behaviour testing. The frontend can replay NDJSON streams recorded from real agent runs in a way that is indistinguishable from a live session, so demonstrations, user interface tests, and teaching do not have to pay for live model calls. Deployment material for Google Cloud ships in the repository, alongside architecture, design, and troubleshooting documentation.
+The upstream README highlights the patterns the project is built to teach. A planner ladder ships as three separate agents, `planner`, `planner_with_eval`, and `planner_with_memory`, so the value of eval gating and of persistent memory can be studied layer by layer instead of as feature flags. A deterministic runner variant, `runner_autopilot`, makes the same shape of decisions as a live model-powered runner with zero API calls, which makes it a clean baseline for load and behaviour testing. The frontend can replay NDJSON streams recorded from real agent runs in a way that is indistinguishable from a live session, so demonstrations, user interface tests, and teaching do not have to pay for live model calls. Deployment material for Google Cloud ships in the repository, alongside architecture, design, and troubleshooting documentation.
 
 ## Story
 
 Upstream opened the project under the GoogleCloudPlatform organization on March 27, 2026, as the open-source release of the multi-agent simulation presented at the Google Cloud Next '26 Developer Keynote. Keynote demonstrations usually stay on a stage; this one was published as a working reference architecture, with the agents, the gateway, the frontend, the deployment material, and the design documents all in the open.
 
-We forked the project into the Oviainc collection on September 17, 2026, at the July 26, 2026 upstream snapshot. The fork sits in our collection in the coding-agent tooling group, and in substance it belongs with the agent harness evaluations as well: where the harness forks run one agent well, this project shows many specialised agents coordinating — planning, simulating, and running — against a shared environment, with a gateway and live dashboards watching over the run. The snapshot is also the current upstream head at the time of this pass, which makes the fork a rare case in the collection: a reference that needs no sync decision before evaluation can start.
+We forked the project into the Oviainc collection on September 17, 2026, at the July 26, 2026 upstream snapshot. The fork sits in our collection in the coding-agent tooling group, and in substance it belongs with the agent harness evaluations as well: where the harness forks run one agent well, this project shows many specialised agents coordinating, planning, simulating, and running, against a shared environment, with a gateway and live dashboards watching over the run. The snapshot is also the current upstream head at the time of this pass, which makes the fork a rare case in the collection: a reference that needs no sync decision before evaluation can start.
 
-What we evaluate here is multi-agent coordination as an operating pattern — how planner, runner, and simulator agents divide work and communicate over A2A, what eval gating and persistent memory each add to planning quality, how the Hub session pattern holds up when many agents and viewers connect at once, and how cached replay and the deterministic autopilot make agent behaviour testable without live model spend. The deployment shape matters as well: the repository is a reference for how a multi-agent system is packaged, configured, and run on cloud infrastructure, not only how agents are prompted.
+What we evaluate here is multi-agent coordination as an operating pattern, how planner, runner, and simulator agents divide work and communicate over A2A, what eval gating and persistent memory each add to planning quality, how the Hub session pattern holds up when many agents and viewers connect at once, and how cached replay and the deterministic autopilot make agent behaviour testable without live model spend. The deployment shape matters as well: the repository is a reference for how a multi-agent system is packaged, configured, and run on cloud infrastructure, not only how agents are prompted.
 
 Where the project fits our work:
 
-- **AI agents** — the core fit. Race Condition is a complete, vendor-built example of autonomous agents working as a system: specialised roles, a shared protocol, a gateway, and observability through the admin and agent dashboards.
-- **Context engineering** — the planner ladder is a context study in code: what changes when a planner gains eval gating, and what changes again when it gains persistent memory. A2A messages are also context in motion — the shape of what agents pass to each other decides what the system can coordinate.
-- **Business intelligence and data** — a simulation is a data generator with an audience: run telemetry, environment state, and race outcomes stream to dashboards in real time. The replay mechanism shows how recorded agent runs become reviewable, comparable evidence — the same shape as operational reporting over agent fleets.
-- **Virtual production** — the simulation builds a living environment — a city route, weather, traffic, crowds — and renders it in Three.js while agents act inside it. That combination of simulated environments, live visualisation, and recorded replay sits close to virtual production practice, where a scene has to be reviewable both live and after the run.
+- **AI agents**, the core fit. Race Condition is a complete, vendor-built example of autonomous agents working as a system: specialised roles, a shared protocol, a gateway, and observability through the admin and agent dashboards.
+- **Context engineering**, the planner ladder is a context study in code: what changes when a planner gains eval gating, and what changes again when it gains persistent memory. A2A messages are also context in motion, the shape of what agents pass to each other decides what the system can coordinate.
+- **Business intelligence and data**, a simulation is a data generator with an audience: run telemetry, environment state, and race outcomes stream to dashboards in real time. The replay mechanism shows how recorded agent runs become reviewable, comparable evidence, the same shape as operational reporting over agent fleets.
+- **Virtual production**, the simulation builds a living environment, a city route, weather, traffic, crowds, and renders it in Three.js while agents act inside it. That combination of simulated environments, live visualisation, and recorded replay sits close to virtual production practice, where a scene has to be reviewable both live and after the run.
 
 ## Modifications by Ovia Inc
 
@@ -35,27 +35,27 @@ Documentation only. Upstream code and content are unchanged from the fork point,
 
 ## Sync status
 
-This fork carries documentation commits of our own on top of the July 26, 2026 fork-point snapshot (upstream commit 26efc1b, "ci: add merge_group trigger ahead of enabling the merge queue"), and upstream has not moved past that commit on its main branch at the time of this pass — the fork is behind by zero commits, so no sync decision is outstanding. When upstream does move, a sync stays a deliberate step, taken after a review of what changed, rather than an automatic merge. The upstream README below is the fork-point version, preserved as received.
+This fork carries documentation commits of our own on top of the July 26, 2026 fork-point snapshot (upstream commit 26efc1b, "ci: add merge_group trigger ahead of enabling the merge queue"), and upstream has not moved past that commit on its main branch at the time of this pass, the fork is behind by zero commits, so no sync decision is outstanding. When upstream does move, a sync stays a deliberate step, taken after a review of what changed, rather than an automatic merge. The upstream README below is the fork-point version, preserved as received.
 
 ## Related repositories
 
-- [ai-services](https://github.com/Oviainc/ai-services) — our flagship site: AI agents, machine learning in production, and AI products for business
-- [agents-cli-ovia-inc-studio-labs](https://github.com/Oviainc/agents-cli-ovia-inc-studio-labs) — the CLI and skills for building, evaluating, and deploying agents on Google Cloud, evaluated alongside this fork
-- [a2ui-ovia-inc](https://github.com/Oviainc/a2ui-ovia-inc) — the agent-to-user interface protocol fork; this project documents an A2UI protocol surface in its architecture notes, which makes the two forks natural companions
-- [mcp-toolbox-ovia-inc](https://github.com/Oviainc/mcp-toolbox-ovia-inc) — the data-access layer for agents, from the same tooling group
-- [agency-agents-ovia-inc](https://github.com/Oviainc/agency-agents-ovia-inc) — the roster layer of the agent collection: specialised agent definitions at scale
+- [ai-services](https://github.com/Oviainc/ai-services), our flagship site: AI agents, machine learning in production, and AI products for business
+- [agents-cli-ovia-inc-studio-labs](https://github.com/Oviainc/agents-cli-ovia-inc-studio-labs), the CLI and skills for building, evaluating, and deploying agents on Google Cloud, evaluated alongside this fork
+- [a2ui-ovia-inc](https://github.com/Oviainc/a2ui-ovia-inc), the agent-to-user interface protocol fork; this project documents an A2UI protocol surface in its architecture notes, which makes the two forks natural companions
+- [mcp-toolbox-ovia-inc](https://github.com/Oviainc/mcp-toolbox-ovia-inc), the data-access layer for agents, from the same tooling group
+- [agency-agents-ovia-inc](https://github.com/Oviainc/agency-agents-ovia-inc), the roster layer of the agent collection: specialised agent definitions at scale
 
 ## Working with us
 
-Start from our site: https://oviainc.github.io/ai-services/ — the contact form there is the fastest way to reach us.
+Start from our site: https://oviainc.github.io/ai-services/, the contact form there is the fastest way to reach us.
 
 ## Licence
 
-The LICENSE file in this repository carries the Apache License, Version 2.0 text (Copyright 2026 Google LLC). The GitHub API records the licence as NOASSERTION ("Other") for both this fork and upstream — a recording mismatch worth noting, flagged in our records. The licence file stands as received, and upstream credit remains with the upstream contributors.
+The LICENSE file in this repository carries the Apache License, Version 2.0 text (Copyright 2026 Google LLC). The GitHub API records the licence as NOASSERTION ("Other") for both this fork and upstream, a recording mismatch worth noting, flagged in our records. The licence file stands as received, and upstream credit remains with the upstream contributors.
 
 ---
 
-Ovia Inc — Artificial Intelligence & Context Engineering. Based in Canada, working wherever the work is.
+Ovia Inc, Artificial Intelligence & Context Engineering. Based in Canada, working wherever the work is.
 
 ---
 
